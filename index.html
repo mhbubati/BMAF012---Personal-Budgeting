@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Student Budget Builder – BSU London</title>
+  <style>
+    :root {
+      --accent: #002D72;
+      --bg: #f7f7f8;
+      --panel: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --success: #1b7f5b;
+      --danger: #b91c1c;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 20px 0;
+    }
+    .lms-header {
+      background: var(--accent);
+      color: white;
+      padding: 16px;
+      text-align: center;
+    }
+    .container {
+      max-width: 800px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+    .panel {
+      background: var(--panel);
+      border-radius: 10px;
+      padding: 24px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    .panel h1 {
+      color: var(--accent);
+      margin-bottom: 16px;
+      text-align: center;
+    }
+    .instructions {
+      margin-bottom: 24px;
+      text-align: center;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+    }
+    th, td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    th {
+      background: #f1f5f9;
+      font-weight: 600;
+    }
+    input[type="number"] {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      font-size: 1rem;
+      text-align: right;
+    }
+    input:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .error {
+      color: var(--danger);
+      font-size: 0.9rem;
+      margin-top: 4px;
+    }
+    .controls {
+      text-align: center;
+      margin-top: 24px;
+    }
+    .btn {
+      background: var(--accent);
+      color: white;
+      border: none;
+      padding: 10px 24px;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    .success-screen {
+      text-align: center;
+      padding: 24px;
+      display: none;
+    }
+    .budget-summary {
+      margin: 20px auto;
+      max-width: 600px;
+    }
+    .budget-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid #eee;
+    }
+    .budget-total {
+      font-weight: bold;
+      border-top: 2px solid var(--accent);
+      margin-top: 10px;
+      padding-top: 10px;
+    }
+    .code-reveal {
+      margin-top: 24px;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--success);
+    }
+    .tip {
+      background: #f0fdf4;
+      border-left: 4px solid var(--success);
+      padding: 12px;
+      margin: 20px 0;
+      font-style: italic;
+    }
+    .lms-footer {
+      text-align: center;
+      padding: 20px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="lms-header">
+    <h1>Bath Spa University</h1>
+    <h2>BSU London - Hoxton Campus</h2>
+  </header>
+
+  <main class="container">
+    <section class="panel" id="introPanel">
+      <h1>Student Budget Builder</h1>
+      <div class="instructions">
+        <p>You earn <strong>£1,800 per month</strong> from part-time work.</p>
+        <p><strong>Your task:</strong> Allocate your income across key categories using the percentages below.</p>
+        <p>Enter the correct £ amount for each category.</p>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th>Percentage</th>
+            <th>Your Amount (£)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Rent</td>
+            <td>30%</td>
+            <td><input type="number" id="rent" min="0" step="0.01"></td>
+          </tr>
+          <tr>
+            <td>Utilities</td>
+            <td>20%</td>
+            <td><input type="number" id="utilities" min="0" step="0.01"></td>
+          </tr>
+          <tr>
+            <td>Transportation</td>
+            <td>15%</td>
+            <td><input type="number" id="transport" min="0" step="0.01"></td>
+          </tr>
+          <tr>
+            <td>Groceries</td>
+            <td>15%</td>
+            <td><input type="number" id="groceries" min="0" step="0.01"></td>
+          </tr>
+          <tr>
+            <td>Savings</td>
+            <td>10%</td>
+            <td><input type="number" id="savings" min="0" step="0.01"></td>
+          </tr>
+          <tr>
+            <td>Leisure</td>
+            <td>10%</td>
+            <td><input type="number" id="leisure" min="0" step="0.01"></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="controls">
+        <button id="submitBtn" class="btn">Check My Budget</button>
+      </div>
+      <div id="feedback" class="error" style="text-align: center; margin-top: 12px; min-height: 1.3em;"></div>
+    </section>
+
+    <section class="panel success-screen" id="successScreen">
+      <h2>Well done! Your budget is balanced.</h2>
+      <p class="tip">💡 Smart budgeting is the foundation of personal and business financial health.</p>
+      
+      <div class="budget-summary">
+        <div class="budget-row"><span>Rent (30%)</span> <span>£540.00</span></div>
+        <div class="budget-row"><span>Utilities (20%)</span> <span>£360.00</span></div>
+        <div class="budget-row"><span>Transportation (15%)</span> <span>£270.00</span></div>
+        <div class="budget-row"><span>Groceries (15%)</span> <span>£270.00</span></div>
+        <div class="budget-row"><span>Savings (10%)</span> <span>£180.00</span></div>
+        <div class="budget-row"><span>Leisure (10%)</span> <span>£180.00</span></div>
+        <div class="budget-row budget-total"><span><strong>Total</strong></span> <span><strong>£1,800.00</strong></span></div>
+      </div>
+
+      <p>Your unlock code is:</p>
+      <div class="code-reveal">7241</div>
+    </section>
+  </main>
+
+  <footer class="lms-footer">
+    <p>© Bath Spa University – BSU London, Hoxton Campus. The Business Environment Module.</p>
+  </footer>
+
+  <script>
+    'use strict';
+
+    const correctAmounts = {
+      rent: 540,
+      utilities: 360,
+      transport: 270,
+      groceries: 270,
+      savings: 180,
+      leisure: 180
+    };
+
+    // Human-readable labels
+    const labels = {
+      rent: 'Rent',
+      utilities: 'Utilities',
+      transport: 'Transportation',
+      groceries: 'Groceries',
+      savings: 'Savings',
+      leisure: 'Leisure'
+    };
+
+    document.getElementById('submitBtn').addEventListener('click', () => {
+      const feedback = document.getElementById('feedback');
+      feedback.textContent = '';
+
+      const inputs = {
+        rent: parseFloat(document.getElementById('rent').value) || 0,
+        utilities: parseFloat(document.getElementById('utilities').value) || 0,
+        transport: parseFloat(document.getElementById('transport').value) || 0,
+        groceries: parseFloat(document.getElementById('groceries').value) || 0,
+        savings: parseFloat(document.getElementById('savings').value) || 0,
+        leisure: parseFloat(document.getElementById('leisure').value) || 0
+      };
+
+      let errorFields = [];
+
+      for (const [key, value] of Object.entries(inputs)) {
+        if (Math.abs(value - correctAmounts[key]) > 0.01) {
+          errorFields.push(labels[key]);
+        }
+      }
+
+      if (errorFields.length === 0) {
+        document.getElementById('introPanel').style.display = 'none';
+        document.getElementById('successScreen').style.display = 'block';
+      } else {
+        const fieldList = errorFields.join(', ');
+        feedback.textContent = `Please review your calculation for: ${fieldList}.`;
+      }
+    });
+  </script>
+</body>
+</html>
